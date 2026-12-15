@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{# Alta/edición de donantes. El bloque de consentimiento RGPD solo aparece en el alta. #}
+{% from "componentes.html" import campo, selector, casilla, resumen_errores, csrf %}
+{% block titulo %}{{ 'Editar donante' if donante else 'Nuevo donante' }}{% endblock %}
+{% block contenido %}
+<h1>{{ 'Editar donante' if donante else 'Nuevo donante' }}</h1>
+{{ resumen_errores(errores) }}
+<form method="post" novalidate data-validar>
+  {{ csrf() }}
+  <div class="tarjeta">
+    {{ selector('tipo', 'Tipo de persona', [('F', 'Persona física'), ('J', 'Persona jurídica')], datos.tipo, errores, true) }}
+    {{ campo('nombre', 'Nombre y apellidos o razón social', datos.nombre, errores, true, atributos={'autocomplete': 'name'}) }}
+    {{ campo('nif', 'NIF (DNI, NIE o CIF)', datos.nif, errores, true, 'Ejemplo: 12345678Z',
+             atributos={'pattern': '[0-9A-Za-z][0-9]{7}[0-9A-Za-z]', 'data-msg-patron': 'El NIF debe tener 9 caracteres: por ejemplo 12345678Z, X1234567L o B76543214.'}) }}
+  </div>
+  <fieldset>
+    <legend>Domicilio fiscal</legend>
+    {{ campo('calle', 'Calle y número', datos.calle, errores, true, atributos={'autocomplete': 'street-address'}) }}
+    <div class="rejilla tres">
+      {{ campo('cp', 'Código postal', datos.cp, errores, true, atributos={'inputmode': 'numeric', 'pattern': '[0-9]{5}', 'maxlength': '5', 'autocomplete': 'postal-code', 'data-msg-patron': 'El código postal debe tener 5 dígitos.'}) }}
+      {{ campo('municipio', 'Municipio', datos.municipio, errores, true, atributos={'autocomplete': 'address-level2'}) }}
+      {{ campo('provincia', 'Provincia', datos.provincia, errores, true, atributos={'autocomplete': 'address-level1'}) }}
+    </div>
+  </fieldset>
+  {% if not donante %}
+  <div class="tarjeta alterna">
+    {% include "legal/info_basica_donante.html" %}
+    {{ casilla('consentimiento', 'He informado a la persona donante y ha consentido el tratamiento de sus datos para esta finalidad.', datos.consentimiento, errores) }}
+  </div>
+  {% endif %}
+  <div class="acciones">
+    <button type="submit" class="boton">{{ 'Guardar cambios' if donante else 'Crear donante' }}</button>
+    <a class="boton secundario" href="{{ url_for('donantes.listado') }}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

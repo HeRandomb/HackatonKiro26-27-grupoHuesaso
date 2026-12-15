@@ -1,0 +1,7 @@
+{
+  "name": "Actualizar README al cambiar la spec",
+  "description": "Al cambiar la spec o el steering, mantiene el README coherente.",
+  "version": "1",
+  "when": { "type": "fileEdited", "patterns": [".kiro/specs/*.md", ".kiro/steering/*.md"] },
+  "then": { "type": "askAgent", "prompt": "Se ha cambiado la spec o el steering. Actualiza la sección de la aplicación del README (instalación, uso, suposiciones, checklists) para que sea coherente. Cambios mínimos." }
+}

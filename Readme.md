@@ -109,3 +109,74 @@ La evaluación ponderada se aplica a cada participante o pareja finalista sobre 
 | **Presentación** | 15 % | Claridad del pitch, demo con datos realistas y respuestas al jurado. |
 
 *Regla del núcleo obligatorio: la funcionalidad se valora sobre el núcleo obligatorio (hasta el 80 % de su peso). Las mejoras y el desafío completan el 20 % restante. Si el núcleo no funciona, las mejoras no puntúan.*
+
+
+---
+
+# Aplicación: donaciones y certificados (Ley 49/2002)
+
+Flask + Jinja2 + SQLite, CSS propio. Interfaz en español, una entidad por instalación. Datos de ejemplo 100 % ficticios. Textos legales orientativos.
+Spec en `.kiro/specs/`, reglas en `.kiro/steering/`, skills en `.kiro/skills/`, hooks en `.kiro/hooks/`. El primer prototipo estático (HTML/JS) se conserva como referencia en `docs/prototipo-estatico/`.
+
+**Estado:** Fase 1 (núcleo) terminada y probada. Fases 2 y 3 pendientes (ver `.kiro/specs/tasks.md`).
+
+## Instalación (Windows, PowerShell)
+```
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+copy .env.example .env      # opcional; sin SECRET_KEY se genera una clave local en instance/
+```
+
+## Uso
+```
+.\.venv\Scripts\python scripts\seed.py --reset     # datos de ejemplo (opcional)
+.\.venv\Scripts\python run.py                       # http://127.0.0.1:5000
+```
+**Importante:** abre siempre la dirección http://127.0.0.1:5000. Los ficheros de `app/plantillas/` son plantillas Jinja2; si los abres con doble clic o Live Server se ven sin estilos porque `url_for(...)` solo lo resuelve Flask.
+
+1. **Entidad:** rellena la ficha y marca la Ley 49/2002 (sin ella no se emiten certificados).
+2. **Donantes:** alta con consentimiento obligatorio, edición y borrado.
+3. **Donaciones:** alta, filtros por donante y año, total.
+4. **Certificado:** botón «Certificado» en una donación, ajusta lugar y fecha, «Imprimir» (A4).
+
+El texto legal del certificado se edita en `app/plantillas/legal/certificado_individual.html`.
+
+## Estructura del repositorio
+```
+app/                    Aplicación Flask
+  __init__.py           Fábrica create_app (configuración, seguridad, blueprints)
+  db.py, schema.sql     Conexión SQLite y esquema
+  seguridad.py          Clave secreta, CSRF, cabeceras (CSP)
+  validadores.py        NIF/NIE/CIF, CP, fechas (funciones puras)
+  formato.py            Euros, fechas dd/mm/aaaa, importes con Decimal
+  rutas/                Blueprints: solo HTTP (leer formulario, llamar al servicio, responder)
+  servicios/            Reglas de negocio y SQL parametrizado
+  plantillas/           Jinja2 (base, componentes de formulario, páginas, legal/ editable)
+  static/css|js/        tokens.css (única fuente de colores), estilos.css, app.js, tema.js
+scripts/                seed.py (datos ficticios), medir_responsive.py (herramienta de desarrollo)
+tests/                  pytest (validadores, flujos, accesibilidad básica, contraste)
+config/                 Parámetros fiscales por ejercicio (Fase 3, aún vacío)
+docs/                   capturas/ y prototipo-estatico/ (versión histórica)
+.kiro/                  steering/ (reglas), specs/ (requisitos, diseño, tareas), skills/, hooks/
+instance/               Base de datos y clave secreta locales (ignorado por git)
+```
+Flujo de una petición: `rutas/` lee el formulario → `servicios/` valida y consulta la base de datos → la ruta renderiza una plantilla. Las rutas no contienen SQL y los servicios no conocen `request`.
+## Pruebas
+`.\.venv\Scripts\python -m pytest -q` (validación de NIF, importes, flujos, certificado, CSRF, estructura accesible y contraste de la paleta). Los hooks de `.kiro/hooks/` piden actualizar tests y README al cambiar código o spec.
+
+## Suposiciones
+- Un usuario, uso local (127.0.0.1), sin login. Para publicarla hay que añadir autenticación.
+- Persona física: DNI/NIE; jurídica: CIF. El consentimiento es obligatorio al crear un donante y está sin marcar.
+- Importes en céntimos (SQLite) y `Decimal`/enteros en código; importe con coma o punto, máximo 2 decimales.
+- El certificado incluye la frase sobre el destino del donativo (art. 24) y el lugar de emisión se propone desde el domicilio de la entidad.
+- El NIF se oculta parcialmente en el listado de donantes; en formularios y certificados aparece completo.
+- Nota de entorno: se instaló Python 3.12 (usuario, con winget) porque no había Python en el equipo.
+
+## Contraste de la paleta (WCAG 2.1 AA)
+Verificado por `tests/test_contraste.py` en tema claro, oscuro e impresión (148 comprobaciones). Peor caso en texto: 5,90:1 (error sobre lavanda); texto principal, enlaces y botones ≥ 7:1; bordes de campo y foco ≥ 3:1. `--borde` (#C4B5FD) se usa solo como separador decorativo. Informe completo: `pytest -s tests/test_contraste.py -k informe`.
+
+## Lista de comprobación
+Accesibilidad: [x] teclado y foco visible [x] contraste [x] `label` en cada campo [x] errores con `aria-describedby`, icono y texto [x] `lang="es"`, `title`, un `h1`, landmarks, enlace «Saltar al contenido» [x] tablas con `caption` y `th scope` [x] `prefers-reduced-motion` [x] modo oscuro con botón [x] botón «Escuchar» [ ] prueba con lector de pantalla (pendiente, manual) [ ] zoom 200 % (pendiente, manual).
+Responsive: [x] sin scroll horizontal a 320, 360, 768 y 1200 px en todas las páginas (`scripts/medir_responsive.py`, requiere `pip install playwright` y Edge) [x] tablas a tarjetas en móvil [x] objetivos táctiles ≥ 44 px.
+RGPD: [x] aviso legal y privacidad en el pie de todas las páginas [x] información básica y casilla sin marcar [x] sin datos personales en logs [x] CSRF, SQL parametrizado, CSP.
+Capturas: `docs/capturas/`.

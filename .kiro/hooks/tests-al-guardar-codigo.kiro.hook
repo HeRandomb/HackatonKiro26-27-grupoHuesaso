@@ -1,0 +1,7 @@
+{
+  "name": "Actualizar tests al guardar código",
+  "description": "Al guardar código de la app, revisa y actualiza los tests y los ejecuta.",
+  "version": "1",
+  "when": { "type": "fileEdited", "patterns": ["app/**/*.py"] },
+  "then": { "type": "askAgent", "prompt": "Se ha modificado código en app/. Genera o actualiza los tests de pytest correspondientes en tests/ y ejecútalos con .venv\\Scripts\\python -m pytest -q. No cambies comportamiento no solicitado." }
+}

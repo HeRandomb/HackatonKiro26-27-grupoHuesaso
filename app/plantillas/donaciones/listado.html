@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{# Listado de donaciones con filtros GET (donante y año) y total. Los textos .solo-lector dan contexto a los lectores de pantalla. #}
+{% from "componentes.html" import selector %}
+{% block titulo %}Donaciones{% endblock %}
+{% block contenido %}
+<h1>Donaciones</h1>
+<div class="acciones">
+  <a class="boton" href="{{ url_for('donaciones.nueva', donante=filtro_donante) }}">Nueva donación</a>
+</div>
+
+<form method="get" class="tarjeta" role="search" aria-label="Filtrar donaciones">
+  <div class="filtros">
+    {{ selector('donante', 'Donante', [('', 'Todos los donantes')] + opciones_donantes, filtro_donante or '', {}) }}
+    {{ selector('anio', 'Año', [('', 'Todos los años')] + opciones_anios, filtro_anio, {}) }}
+    <div class="acciones compacta campo">
+      <button type="submit" class="boton">Filtrar</button>
+      <a class="boton secundario" href="{{ url_for('donaciones.listado') }}">Quitar filtros</a>
+    </div>
+  </div>
+</form>
+
+{% if not donaciones %}
+  <div class="tarjeta"><p>No hay donaciones que coincidan.</p></div>
+{% else %}
+<table class="tabla-responsive">
+  <caption>Donaciones ({{ donaciones|length }})</caption>
+  <thead><tr>
+    <th scope="col">Fecha</th><th scope="col">Donante</th><th scope="col">Forma de pago</th>
+    <th scope="col" class="num">Importe</th><th scope="col">Acciones</th>
+  </tr></thead>
+  <tbody>
+  {% for d in donaciones %}
+    <tr>
+      <td data-label="Fecha">{{ d.fecha|fecha }}</td>
+      <td data-label="Donante">{{ d.donante_nombre }}</td>
+      <td data-label="Forma de pago">{{ {'transferencia': 'Transferencia', 'tarjeta': 'Tarjeta', 'efectivo': 'Efectivo', 'domiciliacion': 'Domiciliación', 'otro': 'Otro'}[d.forma_pago] }}</td>
+      <td class="num" data-label="Importe">{{ d.importe_cent|euros }}</td>
+      <td><div class="acciones compacta">
+        <a class="boton" href="{{ url_for('certificados.individual', donacion_id=d.id) }}">Certificado<span class="solo-lector"> del {{ d.fecha|fecha }} de {{ d.donante_nombre }}</span></a>
+        <a class="boton secundario" href="{{ url_for('donaciones.editar', donacion_id=d.id) }}">Editar<span class="solo-lector"> donación del {{ d.fecha|fecha }} de {{ d.donante_nombre }}</span></a>
+        <a class="boton peligro" href="{{ url_for('donaciones.borrar', donacion_id=d.id) }}">Eliminar<span class="solo-lector"> donación del {{ d.fecha|fecha }} de {{ d.donante_nombre }}</span></a>
+      </div></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+  <tfoot><tr><th scope="row" colspan="3">Total</th><td class="num" id="total">{{ total|euros }}</td><td></td></tr></tfoot>
+</table>
+{% endif %}
+{% endblock %}

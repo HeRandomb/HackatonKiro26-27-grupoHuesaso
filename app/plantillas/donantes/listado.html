@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{# Listado de donantes. En móvil la tabla se convierte en tarjetas (.tabla-responsive + data-label). El NIF se muestra parcialmente oculto. #}
+{% block titulo %}Donantes{% endblock %}
+{% block contenido %}
+<h1>Donantes</h1>
+<div class="acciones"><a class="boton" href="{{ url_for('donantes.nuevo') }}">Nuevo donante</a></div>
+{% if not donantes %}
+  <div class="tarjeta"><p>Todavía no hay donantes. Crea el primero o carga los datos de ejemplo con <code>python scripts/seed.py</code>.</p></div>
+{% else %}
+<table class="tabla-responsive">
+  <caption>Donantes registrados ({{ donantes|length }})</caption>
+  <thead><tr>
+    <th scope="col">Nombre o razón social</th><th scope="col">NIF</th><th scope="col">Tipo</th>
+    <th scope="col">Municipio</th><th scope="col">Acciones</th>
+  </tr></thead>
+  <tbody>
+  {% for d in donantes %}
+    <tr>
+      <td data-label="Nombre">{{ d.nombre }}</td>
+      <td data-label="NIF">{{ d.nif|nif_parcial }}</td>
+      <td data-label="Tipo"><span class="insignia">{{ 'Jurídica' if d.tipo == 'J' else 'Física' }}</span></td>
+      <td data-label="Municipio">{{ d.municipio }} ({{ d.provincia }})</td>
+      <td><div class="acciones compacta">
+        <a class="boton secundario" href="{{ url_for('donantes.editar', donante_id=d.id) }}">Editar<span class="solo-lector"> {{ d.nombre }}</span></a>
+        <a class="boton secundario" href="{{ url_for('donaciones.listado', donante=d.id) }}">Donaciones<span class="solo-lector"> de {{ d.nombre }}</span></a>
+        <a class="boton peligro" href="{{ url_for('donantes.borrar', donante_id=d.id) }}">Eliminar<span class="solo-lector"> {{ d.nombre }}</span></a>
+      </div></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

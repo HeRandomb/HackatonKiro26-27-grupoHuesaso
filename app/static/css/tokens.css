@@ -1,0 +1,130 @@
+/* Única fuente de colores de la aplicación (ver .kiro/steering/diseno-visual.md).
+   Ningún otro fichero CSS ni plantilla debe contener colores sueltos. */
+
+:root {
+  /* Paleta base */
+  --azul-noche: #0F1B3D;
+  --azul-profundo: #1E3A8A;
+  --indigo: #312E81;
+  --morado-oscuro: #4C1D95;
+  --morado-medio: #6D28D9;
+  --lavanda-fondo: #F5F3FF;
+  --superficie: #FFFFFF;
+  --texto: #1B1B3A;
+  --texto-suave: #4B4B6B;
+  --borde: #C4B5FD; /* solo decorativo: no llega a 3:1 sobre blanco */
+  --error: #B91C1C;
+  --exito: #166534;
+  --foco-claro: #4C1D95;
+  --foco-oscuro: #FDE68A;
+  --blanco: #FFFFFF;
+  --negro: #000000;
+
+  /* Paleta modo oscuro / alto contraste */
+  --d-fondo: #0B1020;
+  --d-superficie: #151B33;
+  --d-texto: #E5E7F5;
+  --d-texto-suave: #B8BCDD;
+  --d-primario: #A5B4FC;
+  --d-primario-hover: #C7D2FE;
+  --d-acento: #C4B5FD;
+  --d-borde: #4C4F7A;
+  --d-borde-control: #9CA3D6;
+  --d-alterna: #1B2342;
+  --d-error: #FCA5A5;
+  --d-exito: #86EFAC;
+
+  /* Roles semánticos (tema claro, por defecto) */
+  --c-fondo: var(--lavanda-fondo);
+  --c-superficie: var(--superficie);
+  --c-alterna: var(--lavanda-fondo);
+  --c-texto: var(--texto);
+  --c-texto-suave: var(--texto-suave);
+  --c-titulo: var(--morado-oscuro);
+  --c-enlace: var(--morado-oscuro);
+  --c-borde: var(--borde);
+  --c-borde-control: var(--texto-suave);
+  --c-btn1-bg: var(--azul-profundo);
+  --c-btn1-fg: var(--blanco);
+  --c-btn1-hover: var(--indigo);
+  --c-btn2-bg: var(--morado-oscuro);
+  --c-btn2-fg: var(--blanco);
+  --c-btn2-hover: var(--indigo);
+  --c-insignia-bg: var(--morado-medio);
+  --c-insignia-fg: var(--blanco);
+  --c-foco: var(--foco-claro);
+  --c-error: var(--error);
+  --c-exito: var(--exito);
+  --c-cab-bg: var(--azul-noche);
+  --c-cab-fg: var(--blanco);
+  --c-cab-activo-bg: var(--superficie);
+  --c-cab-activo-fg: var(--azul-noche);
+  --c-foco-cab: var(--foco-oscuro);
+}
+
+/* Tema oscuro por preferencia del sistema (si el usuario no fuerza el claro) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --c-fondo: var(--d-fondo);
+    --c-superficie: var(--d-superficie);
+    --c-alterna: var(--d-alterna);
+    --c-texto: var(--d-texto);
+    --c-texto-suave: var(--d-texto-suave);
+    --c-titulo: var(--d-acento);
+    --c-enlace: var(--d-acento);
+    --c-borde: var(--d-borde);
+    --c-borde-control: var(--d-borde-control);
+    --c-btn1-bg: var(--d-primario);
+    --c-btn1-fg: var(--d-fondo);
+    --c-btn1-hover: var(--d-primario-hover);
+    --c-btn2-bg: var(--d-acento);
+    --c-btn2-fg: var(--d-fondo);
+    --c-btn2-hover: var(--d-primario-hover);
+    --c-insignia-bg: var(--d-acento);
+    --c-insignia-fg: var(--d-fondo);
+    --c-foco: var(--foco-oscuro);
+    --c-error: var(--d-error);
+    --c-exito: var(--d-exito);
+  }
+}
+
+/* Tema oscuro forzado con el botón */
+:root[data-theme="dark"] {
+  --c-fondo: var(--d-fondo);
+  --c-superficie: var(--d-superficie);
+  --c-alterna: var(--d-alterna);
+  --c-texto: var(--d-texto);
+  --c-texto-suave: var(--d-texto-suave);
+  --c-titulo: var(--d-acento);
+  --c-enlace: var(--d-acento);
+  --c-borde: var(--d-borde);
+  --c-borde-control: var(--d-borde-control);
+  --c-btn1-bg: var(--d-primario);
+  --c-btn1-fg: var(--d-fondo);
+  --c-btn1-hover: var(--d-primario-hover);
+  --c-btn2-bg: var(--d-acento);
+  --c-btn2-fg: var(--d-fondo);
+  --c-btn2-hover: var(--d-primario-hover);
+  --c-insignia-bg: var(--d-acento);
+  --c-insignia-fg: var(--d-fondo);
+  --c-foco: var(--foco-oscuro);
+  --c-error: var(--d-error);
+  --c-exito: var(--d-exito);
+}
+
+/* Impresión: fondo blanco y texto negro o azul noche, sin fondos de color */
+@media print {
+  :root:root:root {
+    --c-fondo: var(--blanco);
+    --c-superficie: var(--blanco);
+    --c-alterna: var(--blanco);
+    --c-texto: var(--negro);
+    --c-texto-suave: var(--azul-noche);
+    --c-titulo: var(--azul-profundo);
+    --c-enlace: var(--azul-noche);
+    --c-borde: var(--azul-noche);
+    --c-borde-control: var(--azul-noche);
+    --c-error: var(--negro);
+    --c-exito: var(--negro);
+  }
+}

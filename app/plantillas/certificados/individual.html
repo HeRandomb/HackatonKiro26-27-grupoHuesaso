@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{# Certificado individual. Lo que lleva .no-imprimir se oculta al imprimir; el texto legal viene de legal/certificado_individual.html. #}
+{% block titulo %}Certificado de donativo{% endblock %}
+{% block contenido %}
+<section class="tarjeta no-imprimir" aria-label="Datos de emisión">
+  <p><strong>Datos de emisión</strong></p>
+  <form method="get">
+    <div class="rejilla">
+      <div class="campo">
+        <label for="lugar">Lugar de emisión</label>
+        <input id="lugar" name="lugar" type="text" value="{{ lugar }}" maxlength="80">
+      </div>
+      <div class="campo">
+        <label for="fecha">Fecha de emisión</label>
+        <input id="fecha" name="fecha" type="date" value="{{ emision }}">
+      </div>
+    </div>
+    <div class="acciones">
+      <button type="submit" class="boton secundario">Actualizar</button>
+      <button type="button" class="boton" data-accion="imprimir">Imprimir</button>
+      <a class="boton secundario" href="{{ url_for('donaciones.listado', donante=donante.id) }}">Volver a donaciones</a>
+    </div>
+  </form>
+</section>
+
+<article class="certificado" aria-labelledby="titulo-certificado">
+  <h1 id="titulo-certificado">Certificado de donativo</h1>
+  <p class="subtitulo">Artículo 24 de la Ley 49/2002, de 23 de diciembre</p>
+  <hr class="filete">
+  {% include "legal/certificado_individual.html" %}
+  <div class="firma"><div class="caja-firma">Firma y sello de la entidad</div></div>
+</article>
+{% endblock %}

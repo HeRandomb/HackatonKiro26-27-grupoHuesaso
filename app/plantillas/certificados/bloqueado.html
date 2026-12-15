@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{# Aviso cuando no se puede emitir el certificado (falta la ficha o la entidad no está acogida a la Ley 49/2002). #}
+{% block titulo %}No se puede emitir el certificado{% endblock %}
+{% block contenido %}
+<h1>No se puede emitir el certificado</h1>
+<div class="aviso error" role="alert">
+  <span aria-hidden="true">⚠</span>
+  {% if sin_ficha %}Falta la ficha de la entidad.{% else %}La entidad no está marcada como acogida al régimen fiscal de la Ley 49/2002. Solo estas entidades pueden emitir certificados de donativo.{% endif %}
+</div>
+<a class="boton" href="{{ url_for('entidad.ficha') }}">Ir a la ficha de la entidad</a>
+{% endblock %}

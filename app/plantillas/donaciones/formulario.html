@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{# Alta/edición de donaciones. Importe con coma o punto; la fecha no puede ser futura (atributo max). #}
+{% from "componentes.html" import campo, selector, resumen_errores, csrf %}
+{% block titulo %}{{ 'Editar donación' if donacion else 'Nueva donación' }}{% endblock %}
+{% block contenido %}
+<h1>{{ 'Editar donación' if donacion else 'Nueva donación' }}</h1>
+{{ resumen_errores(errores) }}
+<form method="post" novalidate data-validar>
+  {{ csrf() }}
+  <div class="tarjeta">
+    {{ selector('donante_id', 'Donante', [('', 'Selecciona…')] + opciones_donantes, datos.donante_id, errores, true) }}
+    {{ campo('fecha', 'Fecha', datos.fecha, errores, true, tipo='date', atributos={'max': hoy}) }}
+    {{ campo('importe', 'Importe (euros)', datos.importe, errores, true, 'Mayor que 0, hasta 2 decimales. Ejemplo: 25,50', atributos={'inputmode': 'decimal', 'pattern': '[0-9]+([.,][0-9]{1,2})?', 'data-msg-patron': 'Indica un importe numérico con hasta 2 decimales (ejemplo: 25,50).'}) }}
+    {{ selector('forma_pago', 'Forma de pago', [('', 'Selecciona…')] + formas.items()|list, datos.forma_pago, errores, true) }}
+  </div>
+  <div class="acciones">
+    <button type="submit" class="boton">{{ 'Guardar cambios' if donacion else 'Registrar donación' }}</button>
+    <a class="boton secundario" href="{{ url_for('donaciones.listado') }}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}
