@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PaginaPrincipal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/Edicion.css') }}">
+</head>
+<body>
+
+  <header class="cabecera">
+    <h1>Título del sitio</h1>
+    <nav>
+      <a href="#">Pestaña 1</a>
+      <a href="#">Pestaña 2</a>
+      <a href="#">Pestaña 3</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Artículo 1: imagen a la izquierda, texto a la derecha -->
+    <article class="articulo izquierda">
+      <img src="https://placehold.co/400x300" alt="Imagen del artículo 1">
+      <section class="texto">
+        <h2>Cuando el enemigo elige a quien apenas empieza</h2>
+        <p>Solemos asociar el cáncer con el paso de los años, pero la realidad médica nos golpea con una verdad desgarradora: el cáncer de huesos primario elige mayoritariamente a quienes apenas están empezando a vivir. Aunque se trata de una enfermedad poco frecuente, representa una de las causas más relevantes de cáncer en adolescentes, concentrando el pico del osteosarcoma entre los 10 y 30 años, y golpeando con el sarcoma de Ewing a niños y jóvenes de entre 5 y 25 años en casi el 90 % de los casos. Lo que empieza como un simple dolor en una pierna o un brazo, fácilmente confundido con molestias propias del crecimiento o una lesión deportiva, es en realidad un enemigo silencioso que irrumpe sin aviso y roba la inocencia de miles de familias de un día para otro.</p>
+      </section>
+    </article>
+
+    <!-- Artículo 2: imagen a la derecha, texto a la izquierda -->
+    <article class="articulo derecha">
+      <img src="https://placehold.co/400x300" alt="Imagen del artículo 2">
+      <section class="texto">
+        <h2>Del patio de recreo al quirófano</h2>
+        <p>Enfrentar este diagnóstico durante la infancia o la juventud supone someter a un cuerpo en pleno desarrollo a tratamientos sumamente agresivos y extenuantes. Para frenar el avance rápido de estos tumores y evitar que se extiendan a los pulmones, los menores deben atravesar meses de intensa quimioterapia combinada con cirugías de alta complejidad en huesos vitales como el fémur, la tibia o la pelvis. En muchos casos, salvarles la vida exige extirpar grandes secciones de hueso mediante cirugías de salvamento o recurrir a la amputación, obligando a niños y adolescentes a cambiar los patios de recreo y las aulas por quirófanos y largas estancias hospitalarias en el momento en que deberían estar descubriendo el mundo.</p>
+      </section>
+    </article>
+
+    <!-- Artículo 3: imagen a la izquierda, texto a la derecha -->
+    <article class="articulo izquierda">
+      <img src="https://placehold.co/400x300" alt="Imagen del artículo 3">
+      <section class="texto">
+        <h2>Cicatrices que no se ven</h2>
+        <p>Superar el tumor es apenas el primer paso de una carrera de obstáculos, pues las secuelas a corto y largo plazo marcan para siempre su bienestar físico y social. A nivel orgánico, la toxicidad de los fármacos puede dejar cicatrices invisibles como daños cardíacos progresivos, pérdida auditiva, problemas renales o infertilidad, mientras que en el plano físico la pérdida de placas de crecimiento y el uso de prótesis implican rigidez, cirugías de revisión y, en ocasiones, el trauma del dolor fantasma. Todo esto se traduce en un profundo aislamiento social, ansiedad y dificultades para reintegrarse a sus estudios o vida cotidiana, cargando con un peso emocional que ningún joven debería soportar solo.</p>
+      </section>
+    </article>
+
+    <!-- Artículo 4: centrado, solo texto y botón -->
+    <article class="articulo centro">
+      <h2>Tu mano puede sostener un futuro</h2>
+      <p>En nuestra organización trabajamos cada día para aliviar esta dura realidad, brindando acompañamiento integral a quienes atraviesan el tratamiento y ofreciendo apoyo económico directo a las familias en situación de vulnerabilidad que no pueden costear los gastos médicos, traslados o rehabilitaciones urgentes. Sin embargo, la magnitud de esta batalla supera nuestras fuerzas individuales y necesitamos sumar manos solidarias para no dejar a ningún menor atrás. <strong>Tu donación puede marcar literalmente la diferencia entre la vida y la muerte de un joven</strong>, garantizando que reciba atención especializada a tiempo y devolviéndole la oportunidad de construir un futuro digno y libre de dolor.</p>
+      <form action="./donaciones/formulario.html" method="get">
+        <button type="submit">Dona ahora</button>
+      </form>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <p>Footer placeholder</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,205 @@
+﻿:root {
+  --azul-oscuro: #12254a;
+  --azul-medio: #1b3a73;
+  --morado-oscuro: #3a1a5e;
+  --morado-medio: #54307f;
+  --fondo: #eceaf5;
+  --texto-claro: #ffffff;
+  --texto-oscuro: #1a1a2e;
+
+  /* Medidas compartidas por imagen y rectángulo */
+  --img: min(40vw, 500px);
+  --separacion: 2rem;
+  --margen-img: 2rem;          /* hueco entre el borde de pantalla y la imagen */
+  --boton-alto: 2.75rem;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+  color: var(--texto-oscuro);
+  background: var(--fondo);
+}
+
+p {
+  text-align: justify;
+}
+
+/* Cabecera */
+.cabecera {
+  background: var(--azul-oscuro);
+  color: var(--texto-claro);
+  padding: 1rem 2rem;
+  text-align: center;
+}
+
+/* Barra de navegación azul oscuro a todo el ancho de la cabecera */
+.cabecera nav {
+  margin: 0.75rem -2rem -1rem;
+  padding: 0.5rem 2rem;
+  background: var(--azul-oscuro);
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.cabecera nav a {
+  color: var(--texto-claro);
+  text-decoration: none;
+  padding: 0.4rem 1rem;
+  border-radius: 4px;
+}
+
+.cabecera nav a:hover {
+  background: var(--azul-medio);
+}
+
+/* Artículos */
+.articulo {
+  position: relative;
+  isolation: isolate;          /* contiene el z-index del rectángulo */
+  display: flex;
+  align-items: center;
+  gap: var(--separacion);
+  padding: 2.5rem 0;
+}
+
+.articulo img {
+  position: relative;
+  z-index: 1;                  /* la imagen queda por encima del rectángulo */
+  width: var(--img);
+  height: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
+.articulo .texto {
+  flex: 1;
+  padding: 0 var(--separacion);
+}
+
+.articulo h2 {
+  margin-bottom: 1.5rem;       /* separa el título del rectángulo */
+  color: var(--morado-oscuro);
+}
+
+/* Rectángulo de color detrás del párrafo */
+.articulo .texto p {
+  position: relative;
+  padding: 0.5rem 0;
+  color: var(--texto-claro);
+}
+
+.articulo .texto p::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -0.75rem;
+  bottom: -0.75rem;
+  background: var(--azul-oscuro);
+}
+
+/* Imagen cerca del borde izquierdo: el rectángulo nace en el borde y pasa tras la imagen */
+.izquierda {
+  flex-direction: row;
+}
+
+.izquierda img {
+  margin-left: var(--margen-img);
+}
+
+.izquierda .texto p::before {
+  left: calc(-1 * (var(--margen-img) + var(--img) + 2 * var(--separacion)));
+  right: calc(-1 * var(--separacion));
+}
+
+/* Imagen cerca del borde derecho: rectángulo espejado */
+.derecha {
+  flex-direction: row-reverse;
+}
+
+.derecha img {
+  margin-right: var(--margen-img);
+}
+
+.derecha .texto p::before {
+  right: calc(-1 * (var(--margen-img) + var(--img) + 2 * var(--separacion)));
+  left: calc(-1 * var(--separacion));
+}
+
+/* Artículo 4: bloque azul a todo el ancho que termina antes del botón */
+.centro {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  color: var(--texto-claro);
+  padding: 3rem max(2rem, calc((100% - 700px) / 2));
+  margin: 2rem 0;
+}
+
+.centro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  right: 0;
+  /* padding inferior + alto del botón + mitad del margen superior del botón */
+  bottom: calc(3rem + var(--boton-alto) + 0.75rem);
+  background: var(--azul-oscuro);
+}
+
+.centro h2 {
+  color: var(--texto-claro);
+  margin-bottom: 1rem;
+}
+
+.centro button {
+  margin-top: 1.5rem;
+  height: var(--boton-alto);
+  padding: 0 1.8rem;
+  border: none;
+  border-radius: 4px;
+  background: var(--morado-oscuro);
+  color: var(--texto-claro);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.centro button:hover {
+  background: var(--morado-medio);
+}
+
+/* Footer */
+.pie {
+  background: var(--azul-oscuro);
+  color: var(--texto-claro);
+  text-align: center;
+  padding: 1.5rem;
+}
+
+/* Móvil: apilar imagen y texto, rectángulo solo tras el párrafo */
+@media (max-width: 700px) {
+  :root {
+    --img: 100vw;
+    --margen-img: 0rem;
+  }
+
+  .izquierda,
+  .derecha {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .izquierda .texto p::before,
+  .derecha .texto p::before {
+    left: calc(-1 * var(--separacion));
+    right: calc(-1 * var(--separacion));
+  }
+}
